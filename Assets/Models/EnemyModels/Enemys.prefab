@@ -2043,7 +2043,7 @@ MonoBehaviour:
   player: {fileID: 0}
   Life: 100
   _data: {fileID: 11400000, guid: c255ed8c93bc02549942f58e582ba462, type: 2}
-  speed: 1
+  speed: 3
   distancia: 20
   _animator: {fileID: 8255209659499740156}
 --- !u!95 &8255209659499740156

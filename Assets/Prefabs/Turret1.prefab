@@ -31,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8142118472469730361}
-  - {fileID: 6453563584508639479}
+  - {fileID: 6774839486325317405}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4827653586555325359
@@ -51,7 +51,6 @@ MonoBehaviour:
   _data: {fileID: 11400000, guid: e2a8f01666c0a8b47a006e9ed582467f, type: 2}
   shoot: 2
   bala: {fileID: 3448947526224937018, guid: 6c4516f2e31d33944a4fcbab1be22413, type: 3}
-  distancia: 20
   ShootingPoint: {fileID: 7841638932024944316}
 --- !u!1 &7358518520957140404
 GameObject:
@@ -65,7 +64,7 @@ GameObject:
   m_Layer: 0
   m_Name: ShootingPoint (1)
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -78,11 +77,11 @@ Transform:
   m_GameObject: {fileID: 7358518520957140404}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
-  m_LocalPosition: {x: 51.3, y: -0.03, z: -4.04}
+  m_LocalPosition: {x: 51.3, y: -0.093, z: -3.81}
   m_LocalScale: {x: 3.412289, y: 3.4122894, z: 3.4122896}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6453563584508639479}
+  m_Father: {fileID: 6774839486325317405}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: -90}
 --- !u!1001 &6453563584508639478
 PrefabInstance:
@@ -156,7 +155,7 @@ PrefabInstance:
       addedObject: {fileID: 7841638932024944316}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 979342b33a7435347b533f8cc9f12261, type: 3}
---- !u!4 &6453563584508639479 stripped
+--- !u!4 &6774839486325317405 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 979342b33a7435347b533f8cc9f12261, type: 3}
   m_PrefabInstance: {fileID: 6453563584508639478}

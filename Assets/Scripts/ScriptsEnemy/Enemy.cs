@@ -46,6 +46,11 @@ public abstract class Enemy : MonoBehaviour, IDamage
         Jugador = player != null ? player.GetComponent<PlayerFPS>() : null;
     }
 
+    public void SetData(FlyWeight data)
+    {
+        if (data != null) _data = data;
+    }
+
     private void OnDestroy()
     {
         PlayerFPS.death -= destroy;

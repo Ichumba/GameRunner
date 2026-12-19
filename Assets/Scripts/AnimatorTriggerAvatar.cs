@@ -12,7 +12,7 @@ public class AnimatorTrigger : MonoBehaviour
     }
     public void Attack(int dmg)
     {
-       print ("realizo" + dmg + "daños");
+       //print ("realizo" + dmg + "daños");
         
     }
 }

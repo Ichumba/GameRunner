@@ -5,8 +5,8 @@ public class EnemySpawner : MonoBehaviour
 {
     public enum SpawnMode
     {
-        MismoSpawnpoint, // todos salen del mismo spawnpoint
-        EnSecuencia      // cada enemigo sale de un spawnpoint distinto, en orden
+        MismoSpawnpoint, 
+        EnSecuencia      
     }
 
     [System.Serializable]
@@ -14,13 +14,18 @@ public class EnemySpawner : MonoBehaviour
     {
         public string nombre = "Grupo";
         public Enemy enemyPrefab;
+
+        public FlyWeight estadisticas;
+
         [Min(1)] public int cantidad = 1;
         public SpawnMode modo = SpawnMode.MismoSpawnpoint;
 
+        [Tooltip("MismoSpawnpoint: spawnpoint usado. EnSecuencia: spawnpoint donde arranca la secuencia.")]
         public int spawnPointInicial = 0;
 
         [Min(0)] public float delayEntreEnemigos = 1f;
 
+        [Tooltip("Solo en MismoSpawnpoint: separación acumulada entre enemigos (en ejes locales del spawnpoint).")]
         public Vector3 separacion = Vector3.zero;
 
         [Min(0)] public float delayAntesDelGrupo = 0f;
@@ -142,8 +147,13 @@ public class EnemySpawner : MonoBehaviour
         }
 
         Enemy enemigo = Instantiate(grupo.enemyPrefab, posicion, punto.rotation);
-        enemigo.Init(player);
+        enemigo.Init(player); // se asigna antes de que corra el Start del enemigo
+
+        if (grupo.estadisticas != null)
+            enemigo.SetData(grupo.estadisticas);
     }
+
+
 
     private void OnDrawGizmos()
     {
