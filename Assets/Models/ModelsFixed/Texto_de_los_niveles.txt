@@ -1,0 +1,6 @@
+
+Primer nivel hacer parkour y algun enemigo que te corra y evitandolo que no te toque y lelgar al punto
+
+Segundo nivel Parkour con enemigos con escudo que te persiguen y te golpean, una torreta de lejos que te dispara para poder llegar al punto tenes q golpear al enemigo que tenes enfrente y vas a la puerta
+
+Tercer Nivel Entras un sala con lleno de enemigos con 2 torretas y 5 escudos y 3 que te corren pudiendo terminarlo con matar los enemigos o evitandolos pero siendo mas dificil de llegar sin morir en el intento y terminar el nivel
