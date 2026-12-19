@@ -7,7 +7,6 @@ public class Turret : Enemy
 {
     [SerializeField] float shoot;
     [SerializeField] private Bullet bala;
-    [SerializeField] private float distancia = 20;
     [SerializeField] private Transform ShootingPoint;
     AudioSource _source;
     private bool disparado = false;
@@ -27,7 +26,7 @@ public class Turret : Enemy
     private void FixedUpdate()
     {
         Vector3 direction = player.position - transform.position;
-        transform.forward = direction.normalized;
+        transform.forward = -direction.normalized;
     }
 
     IEnumerator Disparo(float Shot)

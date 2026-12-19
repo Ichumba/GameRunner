@@ -23,9 +23,12 @@ public class AnimationPlayer : MonoBehaviour
     private AudioClip _selectClip;
 
    
+    private Climb _climb;
+
     private void Awake()
     {
         _rb = GetComponent<Rigidbody>();
+        _climb = GetComponent<Climb>();
     }
     void Start()
 
@@ -35,11 +38,11 @@ public class AnimationPlayer : MonoBehaviour
         _source = GetComponent<AudioSource>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        _xAxis = Input.GetAxis("Horizontal");
-        _zAxis = Input.GetAxis("Vertical");
+        bool climbing = _climb != null && _climb.IsClimbing;
+        _xAxis = climbing ? 0f : Input.GetAxis("Horizontal");
+        _zAxis = climbing ? 0f : Input.GetAxis("Vertical");
         animator.SetFloat(_xAxisName, _xAxis);
         animator.SetFloat(_zAxisName, _zAxis);
 
@@ -57,6 +60,8 @@ public class AnimationPlayer : MonoBehaviour
     
     private void FixedUpdate()
     {
+        if (_climb != null && _climb.IsClimbing) return;
+
         if (_xAxis != 0 || _zAxis != 0)
         {
             Movement(_xAxis, _zAxis);

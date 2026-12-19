@@ -93,7 +93,7 @@ public class PlayerFPS : MonoBehaviour, IDamage, IBoostable
 
         if (_life <= 0)
         {
-            death.Invoke();
+            death?.Invoke();
             Destroy(gameObject, 0.3f);
         }
     }

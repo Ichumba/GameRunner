@@ -19,7 +19,7 @@ public class MovePj : MonoBehaviour
 
     [SerializeField] LayerMask _groudCheckLayer;
 
-    [Header("")]
+    [Header("Ground Check")]
     [SerializeField] Transform _feet;
     [SerializeField] float _groundDetecRadius = 0.1f;
 
@@ -34,9 +34,14 @@ public class MovePj : MonoBehaviour
     public float groundRayLength = 0.3f;
 
     bool Holding;
+
+    Climb _climb;
+    public bool IsGrounded => _isGround;
+
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody>();
+        _climb = GetComponent<Climb>();
         _capsuleCollider = GetComponent<CapsuleCollider>();
         _cameraTransform = GetComponentInChildren<Camera>().transform;
     }
@@ -64,6 +69,15 @@ public class MovePj : MonoBehaviour
     void Update()
     {
         CameraRot();
+
+        if (_climb != null && _climb.IsClimbing)
+        {
+            _direction = Vector3.zero;
+            _CanJump = false;
+            if (Input.GetKeyDown(KeyCode.Space)) _climb.JumpOff();
+            return;
+        }
+
         float VerticalAxis = Input.GetAxis("Vertical");
         float HorizontalAxis = Input.GetAxis("Horizontal");
         _cameraForward2D = _cameraTransform.forward;
@@ -110,6 +124,8 @@ public class MovePj : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_climb != null && _climb.IsClimbing) return;
+
         Collider[] foundColliders = Physics.OverlapSphere(_feet.position, _groundDetecRadius, _groudCheckLayer);
         _isGround = foundColliders.Length > 0;
        

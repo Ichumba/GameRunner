@@ -20,15 +20,17 @@ public abstract class Enemy : MonoBehaviour, IDamage
     [SerializeField] protected int Life;
     [SerializeField] protected FlyWeight _data;
 
-    void Start()
+    protected virtual void Start()
     {
         rb = GetComponent<Rigidbody>();
-        player = PlayerFPS._me;
-        Jugador = player.GetComponent<PlayerFPS>();
+
+        if (player == null) player = PlayerFPS._me;   // fallback si no lo pasó el spawner
+        if (Jugador == null) Jugador = player.GetComponent<PlayerFPS>();
+
         PlayerFPS.death += destroy;
     }
 
-    public void TakeDamage(int damage)
+    public virtual void TakeDamage(int damage)
     {
         Life -= damage;
 
@@ -36,6 +38,17 @@ public abstract class Enemy : MonoBehaviour, IDamage
         {
             destroy();
         }
+    }
+
+    public void Init(Transform playerTransform)
+    {
+        player = playerTransform;
+        Jugador = player != null ? player.GetComponent<PlayerFPS>() : null;
+    }
+
+    private void OnDestroy()
+    {
+        PlayerFPS.death -= destroy;
     }
 
     void destroy()
