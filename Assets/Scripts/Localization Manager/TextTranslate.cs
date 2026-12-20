@@ -12,8 +12,6 @@ public class TextTranslate : MonoBehaviour
     private void Awake()
     {
         _text = GetComponent<TMP_Text>();
-        
-       
     }
 
     private void Start()

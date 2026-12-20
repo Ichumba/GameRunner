@@ -14,6 +14,12 @@ public class PlayerFPS : MonoBehaviour, IDamage, IBoostable
     [SerializeField] private AudioSource Hit;
     [SerializeField] private AudioSource Life;
     [SerializeField] private AudioSource Shield;
+
+    MovePj _move;
+    public float LifeValue => _life;
+    public float MaxLifeValue => _maxLife;
+    public float ShieldValue => _shield;
+
     public static Transform _me { get; private set; }
     public delegate void Die();
     static public event Die death;
@@ -21,6 +27,7 @@ public class PlayerFPS : MonoBehaviour, IDamage, IBoostable
     void Awake()
     {
         _me = GetComponent<Transform>();
+        _move = GetComponent<MovePj>();
     }
 
     private void Start()
@@ -48,7 +55,10 @@ public class PlayerFPS : MonoBehaviour, IDamage, IBoostable
                 ApplyShield(value);
                 break;
             case BoostType.Speed:
-                 
+                if (_move != null) _move.ApplyBoost(boostType, value, duration);
+                break;
+            default:
+                Debug.LogWarning($"Boost type {boostType} doesn't exist.", this);
                 break;
         }
     }

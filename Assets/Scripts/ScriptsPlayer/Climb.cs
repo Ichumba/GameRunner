@@ -1,10 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// Agarre automático de salientes + trepada con E.
-/// Los colliders de las salientes tienen que estar en la layer "edgeLayer".
-/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(CapsuleCollider))]
 [RequireComponent(typeof(MovePj))]
@@ -14,9 +10,9 @@ public class Climb : MonoBehaviour
 
     private struct LedgeInfo
     {
-        public float topY;          // altura de la cara superior de la saliente
-        public Vector3 wallPoint;   // punto sobre la pared (solo XZ importa)
-        public Vector3 normal;      // normal plana de la pared (apunta hacia el jugador)
+        public float topY;         
+        public Vector3 wallPoint;  
+        public Vector3 normal;      
         public float distance;
     }
 
@@ -25,14 +21,10 @@ public class Climb : MonoBehaviour
     public float castRadius = 0.15f;
     public float reachBelowHead = 0.7f;
     public float reachAboveHead = 0.5f;
-    [Tooltip("Ángulos que ser revisan")]
     public float[] scanAngles = { 0f, -30f, 30f };
-    [Tooltip("Desfases hacia adentro de la saliente donde se busca su cara superior.")]
     public float[] topProbeInsets = { 0.05f, 0.2f, 0.4f };
     [Range(0f, 1f)] public float minTopNormalY = 0.6f;
-    [Tooltip("Limite de velocidad vertical para agarrarse, si es superior no se agarra")]
     public float maxUpwardVelocityToGrab = 3f;
-    [Tooltip("Tiempo sin poder volver a agarrarse tras soltarse o terminar de trepar.")]
     public float regrabCooldown = 0.35f;
 
     public KeyCode climbKey = KeyCode.E;
@@ -44,7 +36,6 @@ public class Climb : MonoBehaviour
     public float climbForwardTime = 0.15f;
     public float climbForwardMargin = 0.15f;
 
-    [Header("Soltarse saltando")]
     public float jumpForce = 5f;
     public float jumpAwayForce = 2f;
 
@@ -78,6 +69,9 @@ public class Climb : MonoBehaviour
 
     private void OnDisable()
     {
+        StopAllCoroutines();
+        current = null;
+
         if (state != State.None)
         {
             rb.isKinematic = false;

@@ -7,7 +7,6 @@ public class Chaser : Enemy
 {
 
     [SerializeField] private float speed;
-    [SerializeField] private float distancia = 20;
     private bool cerca = false;
     private bool daño;
     public Animator _animator;

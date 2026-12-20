@@ -65,6 +65,7 @@ public static class LanguageSplit
                 var textValue = cells[i];
 
                 codex[lang][id] = textValue;
+                Debug.Log(textValue);
             }
         }
         

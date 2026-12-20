@@ -19,14 +19,10 @@ public class PlayerMeleeAttack : MonoBehaviour
 
     [SerializeField] private LayerMask hitLayers = ~0;
 
-    [Header("Debug")]
-    [Tooltip("Muestra en consola qué detecta cada ataque. Desactivalo cuando todo funcione.")]
-    [SerializeField] private bool debugLog = true;
+    [SerializeField] private bool debugLog = false;
 
     [Header("Feedback")]
-    // al iniciar el ataque
     [SerializeField] private UnityEvent onSwing;  
-    // si el golpe alcanzó a alguien
     [SerializeField] private UnityEvent onHit;    
 
     private Climb climb;
@@ -40,9 +36,6 @@ public class PlayerMeleeAttack : MonoBehaviour
 
     private void Update()
     {
-        if (!Input.GetMouseButtonDown(mouseButton)) return;
-
-        if (debugLog) Debug.Log("[Melee] Click detectado.", this);
 
         if (climb != null && climb.IsClimbing)
         {

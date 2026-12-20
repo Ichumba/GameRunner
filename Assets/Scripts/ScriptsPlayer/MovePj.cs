@@ -26,7 +26,13 @@ public class MovePj : MonoBehaviour
     public Vector3 _rotate;
     public float sensitivity = .5f;
     Vector3 _cameraForward2D;
-    private bool _isBoosting = false;
+
+    float _speedBoostEndTime;
+    float _speedBoostDuration;
+    public float SpeedBoostTimeLeft => Mathf.Max(0f, _speedBoostEndTime - Time.time);
+    public bool HasSpeedBoost => SpeedBoostTimeLeft > 0f;
+    public float SpeedBoostRatio => _speedBoostDuration > 0f ? Mathf.Clamp01(SpeedBoostTimeLeft / _speedBoostDuration) : 0f;
+
 
     public float coyoteTime = 0.2f;
     [SerializeField]private float coyoteTimeCounter;
@@ -175,6 +181,8 @@ public class MovePj : MonoBehaviour
     private void ApplySpeedBoost(float amount, float duration)
     {
         _speed += amount;
+        _speedBoostEndTime = Mathf.Max(_speedBoostEndTime, Time.time + duration);
+        _speedBoostDuration = duration;
         StartCoroutine(RemoveSpeedBoost(amount, duration));
     }
 
