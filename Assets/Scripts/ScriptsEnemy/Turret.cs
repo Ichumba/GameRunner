@@ -8,6 +8,10 @@ public class Turret : Enemy
     [SerializeField] float shoot;
     [SerializeField] private Bullet bala;
     [SerializeField] private Transform ShootingPoint;
+
+    [SerializeField] private GameObject muzzleEffect;
+    [SerializeField] private float effectLifetime = 1.5f;
+
     AudioSource _source;
     private bool disparado = false;
 
@@ -38,6 +42,13 @@ public class Turret : Enemy
         bullet.damage = _data.Damage;
         bullet.transform.position = ShootingPoint.position;
         bullet.transform.rotation = ShootingPoint.rotation;
+
+        if (muzzleEffect != null)
+        {
+            GameObject fx = Instantiate(muzzleEffect, ShootingPoint.position, ShootingPoint.rotation);
+            Destroy(fx, effectLifetime);
+        }
+
         disparado = false;
     }
 

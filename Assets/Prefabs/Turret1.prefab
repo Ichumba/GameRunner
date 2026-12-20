@@ -52,6 +52,8 @@ MonoBehaviour:
   shoot: 2
   bala: {fileID: 3448947526224937018, guid: 6c4516f2e31d33944a4fcbab1be22413, type: 3}
   ShootingPoint: {fileID: 7841638932024944316}
+  muzzleEffect: {fileID: 8474371220684518629, guid: 84ee52d0e261d8647936de676cd766cd, type: 3}
+  effectLifetime: 1.5
 --- !u!1 &7358518520957140404
 GameObject:
   m_ObjectHideFlags: 0

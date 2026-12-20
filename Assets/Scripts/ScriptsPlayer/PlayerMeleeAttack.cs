@@ -36,6 +36,7 @@ public class PlayerMeleeAttack : MonoBehaviour
 
     private void Update()
     {
+        if (!Input.GetMouseButtonDown(mouseButton)) return;
 
         if (climb != null && climb.IsClimbing)
         {
@@ -91,6 +92,8 @@ public class PlayerMeleeAttack : MonoBehaviour
             Vector3 closest = col.bounds.ClosestPoint(origin);
             Vector3 toTarget = closest - origin;
             toTarget.y = 0f;
+            if (toTarget.sqrMagnitude > 0.0001f && Vector3.Angle(forward, toTarget) > attackAngle * 0.5f)
+                continue;
 
             alreadyHit.Add(target);
             target.TakeDamage(damage);

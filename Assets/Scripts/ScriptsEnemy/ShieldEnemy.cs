@@ -2,11 +2,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
+
 public class ShieldEnemy : Enemy
 {
-
     [SerializeField] private float speed = 2f;
-
     [SerializeField] private float turnSpeed = 70f;
 
     [Range(10f, 360f)]
@@ -19,12 +18,20 @@ public class ShieldEnemy : Enemy
     [SerializeField] private float attackHitDelay = 0.4f;
     [SerializeField] private float attackDuration = 0.8f;
 
+
     [SerializeField] private Animator animator;
     [SerializeField] private string walkBool = "Walk";
     [SerializeField] private string attackTrigger = "Attack";
 
-    [SerializeField] private UnityEvent onBlocked;
-    [SerializeField] private UnityEvent onBackHit;
+    [SerializeField] private UnityEvent onBlocked;   
+    [SerializeField] private UnityEvent onBackHit;   
+
+
+    [SerializeField] private GameObject blockedEffect;
+    [SerializeField] private GameObject backHitEffect;
+    [SerializeField] private float effectHeight = 1f;
+    [SerializeField] private float effectDistance = 0.8f;
+    [SerializeField] private float effectLifetime = 2f;
 
     private bool detected;
     private bool attacking;
@@ -98,6 +105,7 @@ public class ShieldEnemy : Enemy
         rb.MovePosition(rb.position + transform.forward * (speed * Time.fixedDeltaTime));
     }
 
+
     private IEnumerator AttackRoutine()
     {
         attacking = true;
@@ -135,6 +143,7 @@ public class ShieldEnemy : Enemy
         return Vector3.Angle(forward, toTarget) <= attackAngle * 0.5f;
     }
 
+
     private void SetWalking(bool value)
     {
         if (walking == value) return;
@@ -165,13 +174,30 @@ public class ShieldEnemy : Enemy
     {
         if (IsBehind(attackerPosition))
         {
+            SpawnEffect(backHitEffect, attackerPosition);
             base.TakeDamage(damage);
             onBackHit?.Invoke();
         }
         else
         {
+            SpawnEffect(blockedEffect, attackerPosition);
             onBlocked?.Invoke();
         }
+    }
+
+    private void SpawnEffect(GameObject prefab, Vector3 attackerPosition)
+    {
+        if (prefab == null) return;
+
+        Vector3 dir = attackerPosition - transform.position;
+        dir.y = 0f;
+        dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : transform.forward;
+
+        Vector3 position = transform.position + Vector3.up * effectHeight + dir * effectDistance;
+        Quaternion rotation = Quaternion.LookRotation(dir, Vector3.up);
+
+        GameObject fx = Instantiate(prefab, position, rotation);
+        Destroy(fx, effectLifetime);
     }
 
     public bool IsBehind(Vector3 attackerPosition)
@@ -186,6 +212,8 @@ public class ShieldEnemy : Enemy
         return Vector3.Angle(back, toAttacker) <= backArc * 0.5f;
     }
 
+
+
     private void OnDrawGizmosSelected()
     {
         Vector3 back = -transform.forward;
@@ -196,13 +224,13 @@ public class ShieldEnemy : Enemy
         float length = 2.5f;
 
         Gizmos.color = Color.blue;
-        Gizmos.DrawLine(origin, origin + transform.forward * length);
+        Gizmos.DrawLine(origin, origin + transform.forward * length);  
 
-        Gizmos.color = Color.red;
+        Gizmos.color = Color.red;                                      
         Gizmos.DrawLine(origin, origin + Quaternion.AngleAxis(backArc * 0.5f, Vector3.up) * back * length);
         Gizmos.DrawLine(origin, origin + Quaternion.AngleAxis(-backArc * 0.5f, Vector3.up) * back * length);
 
-        Gizmos.color = new Color(1f, 0.5f, 0f); 
+        Gizmos.color = new Color(1f, 0.5f, 0f);                      
         Gizmos.DrawWireSphere(origin, attackRange);
     }
 }
