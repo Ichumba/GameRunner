@@ -318,7 +318,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8943385475295385426, guid: 990a6e179484e8249833ba0ff7d85bdb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.17
+      value: -66.5
       objectReference: {fileID: 0}
     - target: {fileID: 8943385475295385426, guid: 990a6e179484e8249833ba0ff7d85bdb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -326,7 +326,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8943385475295385426, guid: 990a6e179484e8249833ba0ff7d85bdb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 211.47
+      value: 255.1
       objectReference: {fileID: 0}
     - target: {fileID: 8943385475295385426, guid: 990a6e179484e8249833ba0ff7d85bdb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -14022,7 +14022,7 @@ Transform:
   m_GameObject: {fileID: 947731928}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.55, y: -3.51, z: 128.93}
+  m_LocalPosition: {x: -50.77, y: -3.51, z: 251.74}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -35611,15 +35611,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4012544697756577674, guid: 6c4fe9a9fcfdbef41b6c63f533c481d2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.66
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4012544697756577674, guid: 6c4fe9a9fcfdbef41b6c63f533c481d2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.092479706
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4012544697756577674, guid: 6c4fe9a9fcfdbef41b6c63f533c481d2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.66
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4012544697756577674, guid: 6c4fe9a9fcfdbef41b6c63f533c481d2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -36730,7 +36730,7 @@ Transform:
   m_GameObject: {fileID: 4779475948716586772}
   serializedVersion: 2
   m_LocalRotation: {x: 0.4660543, y: 0.45928696, z: -0.53079426, w: 0.5386153}
-  m_LocalPosition: {x: -23.080017, y: 0.46730042, z: 208.68001}
+  m_LocalPosition: {x: -59.29, y: 5.5, z: 243.33}
   m_LocalScale: {x: 0.36999997, y: 0.3366954, z: -0.3980993}
   m_ConstrainProportionsScale: 0
   m_Children: []
