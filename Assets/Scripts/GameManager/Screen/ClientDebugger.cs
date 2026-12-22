@@ -11,6 +11,7 @@ public class ClientDebugger : MonoBehaviour
     
     private void Update()
     {
+        if (Finish.LevelCompleted || GameOverScreen.IsOpen) return;
         /*if (Input.GetKeyDown(KeyCode.Space)) //Instanciar minijuegos como el de la cerradura en skyrim
         {
             ScreenManager.Instance.Push(Instantiate(_miniGameplay));

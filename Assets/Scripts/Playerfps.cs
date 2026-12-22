@@ -15,6 +15,8 @@ public class PlayerFPS : MonoBehaviour, IDamage, IBoostable
     [SerializeField] private AudioSource Life;
     [SerializeField] private AudioSource Shield;
 
+    private bool _dead;
+
     MovePj _move;
     public float LifeValue => _life;
     public float MaxLifeValue => _maxLife;
@@ -101,11 +103,15 @@ public class PlayerFPS : MonoBehaviour, IDamage, IBoostable
 
         UpdateHealthBar();
 
-        if (_life <= 0)
-        {
-            death?.Invoke();
-            Destroy(gameObject, 0.3f);
-        }
+        if (_life <= 0) KillPlayer();
+    }
+
+    private void KillPlayer()
+    {
+        if (_dead) return;
+        _dead = true;
+        death?.Invoke();
+        Destroy(gameObject, 0.3f);
     }
 
     private void UpdateHealthBar()
@@ -116,6 +122,8 @@ public class PlayerFPS : MonoBehaviour, IDamage, IBoostable
         }
     }
 
+
+
     private void OnTriggerEnter(Collider col)
     {
 
@@ -123,6 +131,8 @@ public class PlayerFPS : MonoBehaviour, IDamage, IBoostable
         {
             Transform respawn = col.transform.parent.transform;
             _life -= 10;
+            UpdateHealthBar();
+            if (_life <= 0) { KillPlayer(); return; }
             transform.position = respawn.position;
         }
     }

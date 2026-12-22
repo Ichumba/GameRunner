@@ -17,16 +17,30 @@ public class TextTranslate : MonoBehaviour
     private void Start()
     {
         _localization = Localization.Instance;
+
+        if (_localization == null)
+        {
+            Debug.LogWarning($"There is no Localization instance in the scene.", this);
+            return;
+        }
+
         _localization.OnUpdate += ChangeLang;
+
+        if (_localization.IsReady)
+            ChangeLang();
     }
 
     void ChangeLang()
     {
-        _text.text = _localization.GetTranslate(_id);
+        string translated = _localization.GetTranslate(_id);
+
+        if (!string.IsNullOrEmpty(translated))
+            _text.text = translated;
     }
-    
+
     private void OnDestroy()
     {
-        _localization.OnUpdate -= ChangeLang;
+        if (_localization != null)
+            _localization.OnUpdate -= ChangeLang;
     }
 }

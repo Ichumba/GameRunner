@@ -22,6 +22,7 @@ public class Localization : MonoBehaviour
     private Dictionary<Language, Dictionary<string, string>> _localization;
     
     public event Action OnUpdate;
+    public bool IsReady => _localization != null;
 
     private void Awake()
     {
